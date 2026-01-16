@@ -1,12 +1,116 @@
-{% for message in app.flashes('success') %}
-    <div class="toast-container position-fixed top-0 start-50 translate-middle mt-5 p-3">
-        <div class="toast fade show align-items-center text-bg-success border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body">{{ message }}</div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="flash-alert flash-{{ type }} flash-auto-dismiss" role="alert">
+            <div class="flash-content">
+                {% if type == 'success' %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                {% elseif type == 'danger' %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                {% elseif type == 'warning' %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                {% else %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                {% endif %}
+                <span>{{ message }}</span>
             </div>
         </div>
-    </div>
+    {% endfor %}
 {% endfor %}
+
+<style>
+    .flash-alert {
+        position: fixed;
+        top: 90px;
+        right: 30px;
+        z-index: 10000;
+        padding: 16px 24px;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+        font-weight: 500;
+        animation: slideInRight 0.4s ease, slideOutRight 0.4s ease 3.6s forwards;
+        max-width: 400px;
+    }
+
+    .flash-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .flash-success {
+        background: linear-gradient(135deg, #27AE60 0%, #229954 100%);
+    }
+
+    .flash-danger {
+        background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+    }
+
+    .flash-warning {
+        background: linear-gradient(135deg, #F39C12 0%, #D68910 100%);
+    }
+
+    .flash-info {
+        background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(400px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideOutRight {
+        from {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateX(400px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .flash-alert {
+            right: 10px;
+            left: 10px;
+            max-width: none;
+        }
+    }
+</style>
+
+<script>
+    // Auto-dismiss alerts après 3.6 secondes
+    document.querySelectorAll('.flash-auto-dismiss').forEach(alert => {
+        setTimeout(() => {
+            alert.style.opacity = '0';
+            alert.style.pointerEvents = 'none';
+        }, 3600);
+    });
+</script>
+
 
 
