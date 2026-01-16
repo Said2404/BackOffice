@@ -1,38 +1,356 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block title %}Connexion - Backoffice Sportif{% endblock %}
 
 {% block body %}
-    <form method="post">
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1 class="login-title">⚽ SPORTIF</h1>
+            <p class="login-subtitle">Backoffice de Gestion</p>
+        </div>
+
         {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <svg class="alert-icon" viewBox="0 0 24 24" width="20" height="20">
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="16" r="1" fill="currentColor"/>
+                </svg>
+                <strong>Erreur de connexion</strong>
+                <small>{{ error.messageKey|trans(error.messageData, 'security') }}</small>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
         {% endif %}
 
         {% if app.user %}
-            <div class="mb-3">
-                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+            <div class="alert alert-info alert-dismissible fade show">
+                <svg class="alert-icon" viewBox="0 0 24 24" width="20" height="20">
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <line x1="12" y1="16" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="8" r="1" fill="currentColor"/>
+                </svg>
+                Vous êtes connecté: <strong>{{ app.user.userIdentifier }}</strong>
+                <a href="{{ logout_path() }}" class="btn btn-sm btn-outline-info ms-2">Déconnexion</a>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         {% endif %}
 
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label for="username">Email</label>
-        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
-        <label for="password">Password</label>
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-
-        {#
-            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
-            See https://symfony.com/doc/current/security/remember_me.html
-
-            <div class="checkbox mb-3">
-                <input type="checkbox" name="_remember_me" id="_remember_me">
-                <label for="_remember_me">Remember me</label>
+        <form method="post" class="login-form">
+            <div class="form-group">
+                <label for="username" class="form-label">📧 Email</label>
+                <input type="email" 
+                    value="{{ last_username }}" 
+                    name="_username" 
+                    id="username" 
+                    class="form-control form-control-lg" 
+                    placeholder="admin@example.com"
+                    autocomplete="email" 
+                    required 
+                    autofocus>
             </div>
-        #}
 
-        <button class="btn btn-lg btn-primary" type="submit">
-            Sign in
-        </button>
-    </form>
+            <div class="form-group">
+                <label for="password" class="form-label">🔐 Mot de passe</label>
+                <input type="password" 
+                    name="_password" 
+                    id="password" 
+                    class="form-control form-control-lg" 
+                    placeholder="••••••••"
+                    autocomplete="current-password" 
+                    required>
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <button class="btn btn-primary btn-lg w-100 fw-bold" type="submit">
+                Se Connecter
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p class="text-muted">🧪 Identifiants de test</p>
+            <div class="test-credentials">
+                <div class="credential-item">
+                    <strong>Admin</strong>
+                    <small>admin@example.com</small>
+                </div>
+                <div class="credential-item">
+                    <strong>Manager</strong>
+                    <small>manager@example.com</small>
+                </div>
+                <div class="credential-item">
+                    <strong>User</strong>
+                    <small>user@example.com</small>
+                </div>
+            </div>
+            <p class="text-muted small mt-3">Mot de passe: <code>password123</code></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --color-primary: #FF6B35;
+        --color-secondary: #1A2F4D;
+        --color-accent: #FFB84D;
+        --color-light: #F5F5F5;
+        --color-white: #FFFFFF;
+        --color-text: #1A1A1A;
+        --color-text-light: #666666;
+        --color-border: #E0E0E0;
+        --color-success: #27AE60;
+        --color-danger: #E74C3C;
+        --color-info: #3498DB;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--color-secondary) 0%, #2A4062 100%);
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    .login-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 30px 80px rgba(26, 47, 77, 0.4);
+        width: 100%;
+        max-width: 420px;
+        padding: 50px 40px;
+        animation: slideIn 0.6s ease-out;
+        border-top: 5px solid var(--color-primary);
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .login-title {
+        font-size: 36px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .login-subtitle {
+        color: var(--color-text-light);
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .login-form {
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--color-secondary);
+        font-size: 14px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control {
+        border: 2px solid var(--color-border);
+        border-radius: 12px;
+        padding: 13px 16px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: var(--color-light);
+        color: var(--color-text);
+    }
+
+    .form-control::placeholder {
+        color: #999;
+    }
+
+    .form-control:focus {
+        border-color: var(--color-primary);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        outline: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--color-primary) 0%, #E85A2D 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 14px 24px;
+        font-size: 16px;
+        font-weight: 700;
+        color: white;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+    }
+
+    .btn-primary:active {
+        transform: translateY(-1px);
+    }
+
+    .alert {
+        border-radius: 12px;
+        border: none;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        font-size: 14px;
+        animation: slideInAlert 0.4s ease-out;
+    }
+
+    @keyframes slideInAlert {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .alert-danger {
+        background: #FFEBEE;
+        color: #C62828;
+        border-left: 4px solid var(--color-danger);
+    }
+
+    .alert-info {
+        background: #E3F2FD;
+        color: #01579B;
+        border-left: 4px solid var(--color-info);
+    }
+
+    .alert-icon {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .btn-close {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+    }
+
+    .btn-close:hover {
+        opacity: 1;
+    }
+
+    .login-footer {
+        border-top: 2px solid var(--color-border);
+        padding-top: 30px;
+        text-align: center;
+    }
+
+    .login-footer p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--color-text-light);
+    }
+
+    .test-credentials {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 16px 0;
+    }
+
+    .credential-item {
+        background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(26, 47, 77, 0.05) 100%);
+        padding: 12px;
+        border-radius: 10px;
+        border-left: 3px solid var(--color-primary);
+        transition: all 0.3s ease;
+    }
+
+    .credential-item:hover {
+        background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(26, 47, 77, 0.1) 100%);
+        transform: translateY(-2px);
+    }
+
+    .credential-item strong {
+        display: block;
+        font-size: 12px;
+        color: var(--color-secondary);
+        margin-bottom: 4px;
+    }
+
+    .credential-item small {
+        display: block;
+        font-size: 11px;
+        color: var(--color-text-light);
+        font-family: 'Courier New', monospace;
+    }
+
+    code {
+        background: var(--color-light);
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        color: var(--color-primary);
+        font-weight: 600;
+    }
+
+    @media (max-width: 576px) {
+        .login-card {
+            padding: 30px 20px;
+        }
+
+        .login-title {
+            font-size: 28px;
+        }
+
+        .test-credentials {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 {% endblock %}
