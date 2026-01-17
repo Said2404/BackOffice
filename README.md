@@ -33,7 +33,7 @@ php bin/console doctrine:fixtures:load
 - 8 clients de test importés
 - Base prête à l'emploi
 
-### 4. Importer les produits (optionnel)
+### 4. Importer les produits 
 
 ```bash
 php bin/console app:import-products-csv public/products_import.csv
