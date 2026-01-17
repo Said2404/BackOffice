@@ -1,8 +1,8 @@
 name;description;price;type;stock;weight;dimensions;licenseKey;maxDownloads
-"Ballon de Football Pro";"Ballon de football professionnel taille 5 - Coupe du monde";49.99;PHYSICAL;150;0.43;22x22x22;;
-"Raquette de Tennis Graphite";"Raquette de tennis graphite légère - Pour joueurs intermédiaires";75.50;PHYSICAL;87;0.35;68x27x10;;
-"Gants de Boxe Everlast";"Paire de gants de boxe Everlast 12oz - Parfait pour entraînement";89.99;PHYSICAL;42;0.6;30x15x15;;
-"Tapis de Yoga Premium";"Tapis de yoga antidérapant premium - Épaisseur 6mm";39.95;PHYSICAL;200;0.65;183x61x0.6;;
-"Application Fitness Pro";"Logiciel d'entraînement personnel avec coaching IA";29.99;DIGITAL;;;;"FITNESS-PRO-2024-SUITE";0
-"Logiciel d'Analyse Video Sport";"Analyseur vidéo haute performance pour coaches sportifs";149.99;DIGITAL;;;;"SPORT-VIDEO-ANALYZER-PRO";1
-"Chaussures de Running Gel";"Chaussures de running gel amorti - Pour marathon";125.00;PHYSICAL;120;0.32;30x12x12;;
+"Ballon de Football Pro";"Ballon de football professionnel taille 5 - Coupe du monde";49.99;physical;150;0.43;22x22x22;;
+"Raquette de Tennis Graphite";"Raquette de tennis graphite légère - Pour joueurs intermédiaires";75.50;physical;87;0.35;68x27x10;;
+"Gants de Boxe Everlast";"Paire de gants de boxe Everlast 12oz - Parfait pour entraînement";89.99;physical;42;0.6;30x15x15;;
+"Tapis de Yoga Premium";"Tapis de yoga antidérapant premium - Épaisseur 6mm";39.95;physical;200;0.65;183x61x0.6;;
+"Application Fitness Pro";"Logiciel d'entraînement personnel avec coaching IA";29.99;digital;;;;"FITNESS-PRO-2024-SUITE";0
+"Logiciel d'Analyse Video Sport";"Analyseur vidéo haute performance pour coaches sportifs";149.99;digital;;;;"SPORT-VIDEO-ANALYZER-PRO";1
+"Chaussures de Running Gel";"Chaussures de running gel amorti - Pour marathon";125.00;physical;120;0.32;30x12x12;;

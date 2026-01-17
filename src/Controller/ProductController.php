@@ -59,14 +59,6 @@ class ProductController extends AbstractController
     public function exportCsv(ProductRepository $productRepository, ProductCsvExporter $exporter): Response
     {
         $products = $productRepository->findAllOrderedByPriceDesc();
-        $csvContent = $exporter->exportToCsv($products);
-
-        $response = new Response($csvContent);
-        $response->headers->set('Content-Type', 'text/csv; charset=utf-8');
-        $response->headers->set('Content-Disposition', 'attachment; filename="products.csv"');
-        $response->headers->set('Pragma', 'no-cache');
-        $response->headers->set('Expires', '0');
-
-        return $response;
+        return $exporter->exportProducts($products);
     }
 }

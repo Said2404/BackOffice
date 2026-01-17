@@ -3,44 +3,61 @@
 namespace App\Service;
 
 use App\Entity\Product;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProductCsvExporter
 {
     /**
-     * Export products to CSV format with UTF-8 BOM for Excel
+     * Crée une réponse téléchargeable avec les produits au format CSV
      *
      * @param Product[] $products
-     * @return string CSV content
+     * @return StreamedResponse
      */
-    public function exportToCsv(array $products): string
+    public function exportProducts(array $products): StreamedResponse
     {
-        // UTF-8 BOM pour Excel (pour que le français s'affiche bien)
-        $csv = "\xEF\xBB\xBF";
-        // Utiliser point-virgule (;) comme séparateur pour Excel France
-        $csv .= "name;description;price\n";
+        $response = new StreamedResponse(function () use ($products) {
+            $handle = fopen('php://output', 'w+');
 
-        foreach ($products as $product) {
-            $csv .= sprintf(
-                "%s;%s;%s\n",
-                $this->escapeField($product->getName()),
-                $this->escapeField($product->getDescription() ?? ''),
-                $product->getPrice()
-            );
-        }
+            // Ajoute le BOM UTF-8 pour qu'Excel affiche correctement les accents
+            fputs($handle, "\xEF\xBB\xBF");
 
-        return $csv;
-    }
+            // En-têtes des colonnes (point-virgule pour Excel France)
+            fputcsv($handle, [
+                'Nom',
+                'Description',
+                'Prix',
+                'Type',
+                'Poids (g)',
+                'Dimensions',
+                'Stock',
+                'Clé Licence',
+                'Téléchargements Max',
+                'Date Création'
+            ], ';');
 
-    /**
-     * Escape CSV field (handle commas, quotes, newlines)
-     */
-    private function escapeField(string $field): string
-    {
-        // If field contains comma, quote, or newline, wrap in quotes and escape inner quotes
-        if (str_contains($field, ',') || str_contains($field, '"') || str_contains($field, "\n")) {
-            return '"' . str_replace('"', '""', $field) . '"';
-        }
+            // Ajout des données produits
+            foreach ($products as $product) {
+                fputcsv($handle, [
+                    $product->getName(),
+                    $product->getDescription(),
+                    $product->getPrice(),
+                    $product->getType()?->label() ?? '',
+                    $product->getWeight() ?? '',
+                    $product->getDimensions() ?? '',
+                    $product->getStock() ?? '',
+                    $product->getLicenseKey() ?? '',
+                    $product->getMaxDownloads() ?? '',
+                    $product->getCreatedAt()?->format('d/m/Y H:i') ?? ''
+                ], ';');
+            }
 
-        return $field;
+            fclose($handle);
+        });
+
+        // Configure le téléchargement du fichier
+        $response->headers->set('Content-Type', 'text/csv; charset=utf-8');
+        $response->headers->set('Content-Disposition', 'attachment; filename="produits.csv"');
+
+        return $response;
     }
 }

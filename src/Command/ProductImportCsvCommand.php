@@ -28,7 +28,7 @@ class ProductImportCsvCommand extends Command
     {
         $this
             ->addArgument('file', InputArgument::REQUIRED, 'Path to the CSV file to import')
-            ->setHelp('This command imports products from a CSV file with columns: name,description,price')
+            ->setHelp('This command imports products from a CSV file with columns: name,description,price,type,stock,weight,dimensions,licenseKey,maxDownloads')
         ;
     }
 
@@ -50,9 +50,10 @@ class ProductImportCsvCommand extends Command
             return Command::FAILURE;
         }
 
-        $header = fgetcsv($file);
-        if (!$header || $header !== ['name', 'description', 'price']) {
-            $io->error('Invalid CSV format. Expected columns: name,description,price');
+        $header = fgetcsv($file, 0, ';');
+        $expectedHeader = ['name', 'description', 'price', 'type', 'stock', 'weight', 'dimensions', 'licenseKey', 'maxDownloads'];
+        if (!$header || $header !== $expectedHeader) {
+            $io->error('Invalid CSV format. Expected columns: name,description,price,type,stock,weight,dimensions,licenseKey,maxDownloads');
             fclose($file);
             return Command::FAILURE;
         }
@@ -62,21 +63,31 @@ class ProductImportCsvCommand extends Command
         $progressBar = $io->createProgressBar();
         $progressBar->start();
 
-        while (($row = fgetcsv($file)) !== false) {
+        while (($row = fgetcsv($file, 0, ';')) !== false) {
             try {
                 // Skip empty rows
                 if (count($row) < 3 || empty($row[0])) {
                     continue;
                 }
 
-                [$name, $description, $price] = $row;
+                [$name, $description, $price, $type, $stock, $weight, $dimensions, $licenseKey, $maxDownloads] = $row + array_fill(0, 9, null);
 
                 $product = new Product();
                 $product->setName(trim($name));
                 $product->setDescription(trim($description));
                 $product->setPrice((float) $price);
-                // Default to PHYSICAL for imported products
-                $product->setType(ProductType::PHYSICAL);
+                $product->setType(ProductType::tryFrom(trim($type)) ?? ProductType::PHYSICAL);
+                
+                // Set type-specific fields
+                if ($product->getType() === ProductType::PHYSICAL) {
+                    if (!empty($stock)) $product->setStock((int) $stock);
+                    if (!empty($weight)) $product->setWeight((float) $weight);
+                    if (!empty($dimensions)) $product->setDimensions(trim($dimensions));
+                } else {
+                    if (!empty($licenseKey)) $product->setLicenseKey(trim($licenseKey));
+                    if (!empty($maxDownloads)) $product->setMaxDownloads((int) $maxDownloads);
+                }
+                
                 $product->setCreatedAt(new \DateTimeImmutable());
                 $product->setUpdatedAt(new \DateTimeImmutable());
 

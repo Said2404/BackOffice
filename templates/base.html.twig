@@ -24,9 +24,11 @@
 
                     <div class="navbar-menu">
                         <a href="{{ path('product_list') }}" class="navbar-item">Produits</a>
+                        {% if 'ROLE_ADMIN' in app.user.roles or 'ROLE_MANAGER' in app.user.roles %}
+                            <a href="{{ path('client_list') }}" class="navbar-item">Clients</a>
+                        {% endif %}
                         {% if 'ROLE_ADMIN' in app.user.roles %}
                             <a href="{{ path('user_list') }}" class="navbar-item">Utilisateurs</a>
-                            <a href="#" class="navbar-item">Clients</a>
                         {% endif %}
                     </div>
 

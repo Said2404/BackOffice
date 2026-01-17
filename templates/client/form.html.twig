@@ -1,0 +1,250 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} - Backoffice{% endblock %}
+
+{% block body %}
+<style>
+    .form-wrapper {
+        background: linear-gradient(135deg, #0f1b2e 0%, #1a2f4d 50%, #2a4062 100%);
+        min-height: calc(100vh - 80px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+    }
+    
+    .form-card {
+        max-width: 700px;
+        width: 100%;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+    }
+    
+    .card-header-custom {
+        background: linear-gradient(135deg, #1a2f4d 0%, #0f1b2e 100%);
+        color: white;
+        padding: 30px;
+        border-bottom: none;
+    }
+    
+    .card-header-custom h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: white;
+    }
+    
+    .card-header-custom p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+    
+    .card-body-custom {
+        padding: 40px;
+        background: white;
+    }
+    
+    .form-label {
+        color: #1a2f4d;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .form-control {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .form-control:focus {
+        border-color: #ff8c42;
+        box-shadow: 0 0 0 0.2rem rgba(255, 140, 66, 0.25);
+        outline: none;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .form-row.full {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-group {
+        margin-bottom: 0;
+    }
+    
+    .invalid-feedback {
+        color: #e74c3c;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 5px;
+    }
+    
+    .button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 30px;
+        padding-top: 30px;
+        padding-right: 20px;
+        border-top: 2px solid #f0f0f0;
+    }
+    
+    .btn-orange {
+        background-color: #ff8c42;
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-transform: uppercase;
+        font-size: 0.95rem;
+    }
+    
+    .btn-orange:hover {
+        background-color: #ff7a1f;
+        color: white;
+    }
+    
+    .btn-dark-blue {
+        background-color: #1a2f4d;
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.95rem;
+        display: inline-block;
+        text-align: center;
+    }
+    
+    .btn-dark-blue:hover {
+        background-color: #0f1b2e;
+        color: white;
+        text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+        .form-wrapper {
+            padding: 20px;
+        }
+        
+        .card-header-custom {
+            padding: 20px;
+        }
+        
+        .card-body-custom {
+            padding: 20px;
+        }
+        
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .card-header-custom h1 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="form-wrapper">
+    <div class="form-card">
+        <!-- Header avec fond dégradé bleu -->
+        <div class="card-header-custom">
+            <h1>{{ title }}</h1>
+            <p>Complétez tous les champs pour continuer</p>
+        </div>
+
+        <!-- Contenu blanc -->
+        <div class="card-body-custom">
+            {{ form_start(form) }}
+
+            <!-- Prénom et Nom -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="firstname">Prénom</label>
+                    {{ form_widget(form.firstname, {'attr': {'class': 'form-control', 'placeholder': 'Jean'}}) }}
+                    {% if form.firstname.vars.errors %}
+                        {% for error in form.firstname.vars.errors %}
+                            <div class="invalid-feedback">{{ error.message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="lastname">Nom</label>
+                    {{ form_widget(form.lastname, {'attr': {'class': 'form-control', 'placeholder': 'Dupont'}}) }}
+                    {% if form.lastname.vars.errors %}
+                        {% for error in form.lastname.vars.errors %}
+                            <div class="invalid-feedback">{{ error.message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-row full">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'email@example.com'}}) }}
+                    {% if form.email.vars.errors %}
+                        {% for error in form.email.vars.errors %}
+                            <div class="invalid-feedback">{{ error.message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Téléphone et Adresse -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="phoneNumber">Téléphone</label>
+                    {{ form_widget(form.phoneNumber, {'attr': {'class': 'form-control', 'placeholder': '+33...'}}) }}
+                    {% if form.phoneNumber.vars.errors %}
+                        {% for error in form.phoneNumber.vars.errors %}
+                            <div class="invalid-feedback">{{ error.message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="address">Adresse</label>
+                    {{ form_widget(form.address, {'attr': {'class': 'form-control', 'placeholder': '123 Rue...'}}) }}
+                    {% if form.address.vars.errors %}
+                        {% for error in form.address.vars.errors %}
+                            <div class="invalid-feedback">{{ error.message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="submit" class="btn-orange">{{ title }}</button>
+                <a href="{{ path('client_list') }}" class="btn-dark-blue">Annuler</a>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
