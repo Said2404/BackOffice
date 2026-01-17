@@ -1,0 +1,131 @@
+================================================================================
+PRODUITS À CRÉER - GUIDE COMPLET
+================================================================================
+
+Note: Crée-les via le formulaire multi-étapes à /admin/products/create
+
+================================================================================
+PRODUITS PHYSIQUES
+================================================================================
+
+1. BALLON DE FOOTBALL PRO
+   Type: Produit Physique
+   Nom: Ballon de Football Pro
+   Description: Ballon officiel de compétition, cuir véritable, 5 panneaux thermocollés
+   Prix: 35.00
+   Poids: 450
+   Dimensions: 22×22×22
+   Stock: 50
+
+2. CHAUSSURES DE RUNNING AIR MAX
+   Type: Produit Physique
+   Nom: Chaussures de Running Air Max
+   Description: Chaussures de running haute performance avec amorti Air Zoom, légères et durables
+   Prix: 89.00
+   Poids: 350
+   Dimensions: 30×15×12
+   Stock: 30
+
+3. MAILLOT FOOT JERSEY
+   Type: Produit Physique
+   Nom: Maillot Foot Jersey
+   Description: Maillot de foot respirant, polyester haute qualité, séchage rapide
+   Prix: 45.00
+   Poids: 200
+   Dimensions: 35×25×5
+   Stock: 100
+
+4. RAQUETTE DE TENNIS PROFESSIONNEL
+   Type: Produit Physique
+   Nom: Raquette de Tennis Professionnel
+   Description: Raquette graphite pro, manche anti-vibration, équilibrée pour puissance
+   Prix: 125.00 ✓ CONFIRMATION PRIX > 100€
+   Poids: 350
+   Dimensions: 70×30×5
+   Stock: 15
+
+5. TAPIS DE YOGA PREMIUM
+   Type: Produit Physique
+   Nom: Tapis de Yoga Premium
+   Description: Tapis écologique, 6mm d'épaisseur, anti-glisse, transportable
+   Prix: 67.00
+   Poids: 1500
+   Dimensions: 180×65×0.5
+   Stock: 20
+
+6. HALTÈRES AJUSTABLES 20KG
+   Type: Produit Physique
+   Nom: Haltères Ajustables 20kg
+   Description: Ensemble d'haltères ajustables de 5 à 20kg chacune, chrome
+   Prix: 189.00 ✓ CONFIRMATION PRIX > 100€
+   Poids: 20000
+   Dimensions: 35×20×20
+   Stock: 10
+
+7. BALLON DE BASKETBALL
+   Type: Produit Physique
+   Nom: Ballon de Basketball
+   Description: Ballon de basket taille 7, caoutchouc haute qualité, pour intérieur/extérieur
+   Prix: 42.00
+   Poids: 600
+   Dimensions: 24×24×24
+   Stock: 25
+
+================================================================================
+PRODUITS NUMÉRIQUES
+================================================================================
+
+8. E-BOOK: NUTRITION POUR SPORTIFS
+   Type: Produit Numérique
+   Nom: E-Book: Nutrition pour Sportifs
+   Description: Guide complet de nutrition sportive, 150 pages, conseils d'experts
+   Prix: 29.00
+   Clé de Licence: EBOOK-NUTRITION-001
+   Max Téléchargements: 1 (achat unique)
+
+9. PROGRAMME D'ENTRAÎNEMENT 12 SEMAINES
+   Type: Produit Numérique
+   Nom: Programme d'Entraînement 12 Semaines
+   Description: Programme fitness personnalisé 12 semaines avec vidéos HD et suivi
+   Prix: 47.00
+   Clé de Licence: PROG-2024-TRAIN
+   Max Téléchargements: -1 (illimité)
+
+10. VIDÉOS D'EXERCICES FITNESS (5H)
+    Type: Produit Numérique
+    Nom: Vidéos d'Exercices Fitness (5h)
+    Description: Collection complète 5 heures, cardio/musculation/étirement, tous niveaux
+    Prix: 59.00
+    Clé de Licence: VIDEO-FITNESS-BUNDLE
+    Max Téléchargements: 3 appareils
+
+11. APP MOBILE SUIVI PERFORMANCE
+    Type: Produit Numérique
+    Nom: App Mobile Suivi Performance
+    Description: Application mobile pour tracker performances, statistiques temps réel
+    Prix: 79.00
+    Clé de Licence: APP-PERF-TRACKER
+    Max Téléchargements: -1 (illimité)
+
+12. COURS EN LIGNE: YOGA AVANCÉ
+    Type: Produit Numérique
+    Nom: Cours en Ligne: Yoga Avancé
+    Description: Cours complet yoga avancé, 30 heures de contenu vidéo HD, certification
+    Prix: 127.00 ✓ CONFIRMATION PRIX > 100€
+    Clé de Licence: COURSE-YOGA-ADV
+    Max Téléchargements: 1 (achat unique)
+
+================================================================================
+RÉSUMÉ
+================================================================================
+
+Total: 12 produits
+- 7 Produits Physiques
+- 5 Produits Numériques
+
+Prix avec confirmation (> 100€):
+  - Raquette Tennis: 125.00
+  - Haltères 20kg: 189.00
+  - Cours Yoga: 127.00
+
+================================================================================

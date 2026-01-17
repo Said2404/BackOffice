@@ -4,7 +4,27 @@
     <h2 class="fw-bold">Basic</h2>
     <div class="w-50">
 
-        {{ form(form) }}
+        {{ form_start(form) }}
+            {% for field in form %}
+                {% if field.vars.name != 'navigator' %}
+                    {{ form_row(field) }}
+                {% endif %}
+            {% endfor %}
+
+            {# Boutons avec labels en français #}
+            <div class="form-buttons-wrapper">
+                {% if form.navigator.previous is defined %}
+                    {{ form_widget(form.navigator.previous, {'label': 'Précédent'}) }}
+                {% endif %}
+                {% if form.navigator.next is defined %}
+                    {{ form_widget(form.navigator.next, {'label': 'Suivant'}) }}
+                {% endif %}
+                {% if form.navigator.finish is defined %}
+                    {{ form_widget(form.navigator.finish, {'label': 'Terminer'}) }}
+                {% endif %}
+            </div>
+
+        {{ form_end(form) }}
 
         Step {{ form.vars.cursor.stepIndex + 1 }} of {{ form.vars.cursor.totalSteps }}
     </div>

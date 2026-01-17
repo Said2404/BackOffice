@@ -1,0 +1,9 @@
+{# Theme vide - pas de surcharge nécessaire #}
+
+{%- block form_buttons -%}
+    <div class="form-buttons">
+        {% for child in form %}
+            {{- form_widget(child) -}}
+        {% endfor %}
+    </div>
+{%- endblock -%}

@@ -1,0 +1,577 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un Produit - Backoffice Sportif{% endblock %}
+
+{% block body %}
+<div class="product-flow-container">
+    <!-- Progress Indicator -->
+    <div class="progress-section">
+        <div class="progress-header">
+            <h1 class="progress-title">Créer un Produit</h1>
+            <div class="progress-info">
+                <span class="step-counter">Étape {{ form.vars.cursor.stepIndex + 1 }} sur {{ form.vars.cursor.totalSteps }}</span>
+            </div>
+        </div>
+        
+        <div class="progress-bar-wrapper">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ (form.vars.cursor.stepIndex / form.vars.cursor.totalSteps * 100)|round }}%"></div>
+            </div>
+            <div class="progress-steps">
+                {% for i in 0..form.vars.cursor.totalSteps - 1 %}
+                    <div class="step-dot {% if i < form.vars.cursor.stepIndex %}active{% elseif i == form.vars.cursor.stepIndex %}current{% endif %}">
+                        <span class="step-number">{{ i + 1 }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <!-- Step Header -->
+        <div class="form-header">
+            <h2 class="step-title">
+                {% set steps = {
+                    'type': '📦 Type de Produit',
+                    'details': '📝 Détails',
+                    'logistics': '🚚 Logistique',
+                    'license': '💻 Licence',
+                    'confirmation': '✓ Confirmation',
+                    'review': '👁️ Récapitulatif'
+                } %}
+                {{ steps[form.vars.cursor.currentStep] ?? 'Étape' }}
+            </h2>
+            <p class="step-description">
+                {% set descriptions = {
+                    'type': 'Choisissez si votre produit est physique ou numérique',
+                    'details': 'Remplissez les informations de base du produit',
+                    'logistics': 'Renseignez le poids, les dimensions et le stock',
+                    'license': 'Configurez la clé de licence et les téléchargements',
+                    'confirmation': 'Confirmez le prix avant de continuer',
+                    'review': 'Vérifiez vos informations avant de valider'
+                } %}
+                {{ descriptions[form.vars.cursor.currentStep] ?? '' }}
+            </p>
+        </div>
+
+        <!-- Form Content -->
+        <div class="form-content">
+            {% set current_step = form.vars.cursor.currentStep %}
+
+            {% if current_step == 'review' %}
+                <!-- Review Step -->
+                <div class="review-section">
+                    <h3 class="review-title">📋 Récapitulatif Complet</h3>
+                    
+                    <div class="review-grid">
+                        <div class="review-item">
+                            <span class="review-label">Type de Produit</span>
+                            <span class="review-value">{{ form.vars.data.type.label() }}</span>
+                        </div>
+
+                        <div class="review-item">
+                            <span class="review-label">Nom</span>
+                            <span class="review-value">{{ form.vars.data.name }}</span>
+                        </div>
+
+                        <div class="review-item">
+                            <span class="review-label">Description</span>
+                            <span class="review-value">{{ form.vars.data.description }}</span>
+                        </div>
+
+                        <div class="review-item highlight">
+                            <span class="review-label">Prix</span>
+                            <span class="review-value price">{{ form.vars.data.price|number_format(2, ',', ' ') }} €</span>
+                        </div>
+
+                        {% if form.vars.data.type.value == 'physical' %}
+                            <div class="review-item">
+                                <span class="review-label">Poids</span>
+                                <span class="review-value">{{ form.vars.data.weight ?? 'N/A' }} g</span>
+                            </div>
+
+                            <div class="review-item">
+                                <span class="review-label">Dimensions</span>
+                                <span class="review-value">{{ form.vars.data.dimensions ?? 'N/A' }} cm</span>
+                            </div>
+
+                            <div class="review-item">
+                                <span class="review-label">Stock</span>
+                                <span class="review-value">{{ form.vars.data.stock ?? 'N/A' }} unités</span>
+                            </div>
+                        {% endif %}
+
+                        {% if form.vars.data.type.value == 'digital' %}
+                            <div class="review-item">
+                                <span class="review-label">Clé de Licence</span>
+                                <span class="review-value">{{ form.vars.data.licenseKey ?? 'N/A' }}</span>
+                            </div>
+
+                            <div class="review-item">
+                                <span class="review-label">Téléchargements Max</span>
+                                <span class="review-value">
+                                    {% if form.vars.data.maxDownloads == -1 %}
+                                        Illimité
+                                    {% else %}
+                                        {{ form.vars.data.maxDownloads ?? 'N/A' }}
+                                    {% endif %}
+                                </span>
+                            </div>
+                        {% endif %}
+
+                        {% if form.vars.data.price > 100 and form.vars.data.priceConfirmed %}
+                            <div class="review-item confirm-badge">
+                                <span class="review-label">Confirmation Prix</span>
+                                <span class="review-value success">✓ Confirmé</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            {{ form_start(form) }}
+                {% for field in form %}
+                    {% if field.vars.name != 'navigator' %}
+                        {{ form_row(field) }}
+                    {% endif %}
+                {% endfor %}
+
+                {# Boutons avec labels en français #}
+                <div class="form-buttons-wrapper">
+                    {% if form.navigator.previous is defined %}
+                        {{ form_widget(form.navigator.previous, {'label': 'Précédent'}) }}
+                    {% endif %}
+                    {% if form.navigator.next is defined %}
+                        {{ form_widget(form.navigator.next, {'label': 'Suivant'}) }}
+                    {% endif %}
+                    {% if form.navigator.finish is defined %}
+                        {{ form_widget(form.navigator.finish, {'label': 'Terminer'}) }}
+                    {% endif %}
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --color-primary: #FF6B35;
+        --color-secondary: #1A2F4D;
+        --color-accent: #FFB84D;
+        --color-light: #F5F5F5;
+        --color-white: #FFFFFF;
+        --color-text: #1A1A1A;
+        --color-text-light: #666666;
+        --color-border: #E0E0E0;
+        --color-success: #27AE60;
+        --color-danger: #E74C3C;
+        --color-info: #3498DB;
+    }
+
+    .product-flow-container {
+        background: linear-gradient(135deg, #0F1B2E 0%, #1A2F4D 50%, #2A4062 100%);
+        min-height: 100vh;
+        padding: 40px 30px;
+    }
+
+    /* Progress Section */
+    .progress-section {
+        margin-bottom: 40px;
+    }
+
+    .progress-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .progress-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: white;
+        margin: 0 0 10px 0;
+    }
+
+    .progress-info {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .step-counter {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .progress-bar-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .progress-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--color-primary);
+        transition: width 0.4s ease;
+    }
+
+    .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .step-dot {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+        background: var(--color-primary);
+        color: white;
+        transform: scale(1.1);
+    }
+
+    .step-dot.current {
+        background: rgba(255, 255, 255, 0.4);
+        color: white;
+        border: 2px solid var(--color-primary);
+        box-shadow: 0 0 10px rgba(255, 107, 53, 0.4);
+    }
+
+    /* Form Card */
+    .form-card {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, var(--color-secondary) 0%, #2A4062 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .step-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 12px 0;
+    }
+
+    .step-description {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    /* Form Content */
+    .form-content {
+        padding: 40px;
+    }
+
+    .form-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: var(--color-secondary);
+        font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 12px 16px;
+        border: 2px solid var(--color-border);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* Radio Buttons for Enum */
+    .form-group.radio-group,
+    .form-group.checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-group input[type="radio"],
+    .form-group input[type="checkbox"] {
+        display: none;
+    }
+
+    .form-group label:has(+ input[type="radio"]),
+    .form-group label:has(+ input[type="checkbox"]) {
+        padding: 16px;
+        border: 2px solid var(--color-border);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 0;
+    }
+
+    .form-group input[type="radio"] + label,
+    .form-group input[type="checkbox"] + label {
+        padding: 16px;
+        border: 2px solid var(--color-border);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 0;
+    }
+
+    .form-group input[type="radio"]:checked + label,
+    .form-group input[type="checkbox"]:checked + label {
+        background: rgba(255, 107, 53, 0.1);
+        border-color: var(--color-primary);
+        font-weight: 600;
+    }
+
+    /* Review Section */
+    .review-section {
+        background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(26, 47, 77, 0.05) 100%);
+        border-radius: 12px;
+        padding: 30px;
+    }
+
+    .review-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--color-secondary);
+        margin: 0 0 24px 0;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--color-primary);
+    }
+
+    .review-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+    }
+
+    .review-item {
+        background: white;
+        padding: 16px;
+        border-radius: 8px;
+        border-left: 4px solid var(--color-border);
+    }
+
+    .review-item.highlight {
+        border-left-color: var(--color-primary);
+        background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, white 100%);
+    }
+
+    .review-item.confirm-badge {
+        border-left-color: var(--color-success);
+        background: linear-gradient(135deg, rgba(39, 174, 96, 0.05) 0%, white 100%);
+    }
+
+    .review-label {
+        display: block;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        color: var(--color-text-light);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+
+    .review-value {
+        font-size: 1.1rem;
+        color: var(--color-text);
+        font-weight: 500;
+        word-break: break-word;
+    }
+
+    .review-value.price {
+        font-size: 1.4rem;
+        color: var(--color-primary);
+        font-weight: 700;
+    }
+
+    .review-value.success {
+        color: var(--color-success);
+        font-weight: 700;
+    }
+
+    /* Form Footer -->
+    .form-content form {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* Button Container */
+    .form-content form > div:last-child {
+        display: flex !important;
+        gap: 12px !important;
+        justify-content: space-between !important;
+        margin-top: 30px !important;
+        padding-top: 24px !important;
+        border-top: 1px solid var(--color-border) !important;
+    }
+
+    .form-content button {
+        padding: 14px 32px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        white-space: nowrap;
+    }
+
+    /* Previous Button - Left */
+    .form-content button[name*="previous"] {
+        background: var(--color-secondary);
+        color: white;
+        min-width: 150px;
+    }
+
+    .form-content button[name*="previous"]:hover {
+        background: #0F1B2E;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(26, 47, 77, 0.3);
+    }
+
+    /* Next Button - Middle */
+    .form-content button[name*="next"] {
+        background: var(--color-primary);
+        color: white;
+        min-width: 150px;
+    }
+
+    .form-content button[name*="next"]:hover {
+        background: #FF5520;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+    }
+
+    /* Finish Button - Right */
+    .form-content button[name*="finish"] {
+        background: var(--color-success);
+        color: white;
+        min-width: 150px;
+        margin-left: auto;
+    }
+
+    .form-content button[name*="finish"]:hover {
+        background: #1e8449;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+    }
+
+    /* Error Styles */
+    .form-error {
+        color: var(--color-danger);
+        font-size: 0.85rem;
+        margin-top: 4px;
+    }
+
+    ul.errors {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0 0;
+    }
+
+    ul.errors li {
+        color: var(--color-danger);
+        font-size: 0.85rem;
+        padding-left: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .product-flow-container {
+            padding: 20px 15px;
+        }
+
+        .progress-title {
+            font-size: 1.6rem;
+        }
+
+        .form-card {
+            max-width: 100%;
+        }
+
+        .form-header {
+            padding: 24px;
+        }
+
+        .form-content {
+            padding: 24px;
+        }
+
+        .form-footer {
+            padding: 16px 24px;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        .btn-nav {
+            width: 100%;
+        }
+
+        .review-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
