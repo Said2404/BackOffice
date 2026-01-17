@@ -12,45 +12,15 @@
     </div>
 
     <div class="dashboard-content">
-        {% if 'ROLE_ADMIN' in app.user.roles %}
-            <div class="dashboard-grid">
-                <div class="dashboard-card card-users">
-                    <div class="card-icon">👥</div>
-                    <div class="card-content">
-                        <h2 class="card-title">Utilisateurs</h2>
-                        <p class="card-description">Gérez les utilisateurs du système</p>
-                    </div>
-                    <a href="{{ path('user_list') }}" class="card-link">Accéder</a>
-                </div>
-
-                <div class="dashboard-card card-products">
-                    <div class="card-icon">📦</div>
-                    <div class="card-content">
-                        <h2 class="card-title">Produits</h2>
-                        <p class="card-description">Gérez votre inventaire de produits</p>
-                    </div>
-                    <a href="#" class="card-link">Accéder</a>
-                </div>
-
-                <div class="dashboard-card card-clients">
-                    <div class="card-icon">🤝</div>
-                    <div class="card-content">
-                        <h2 class="card-title">Clients</h2>
-                        <p class="card-description">Gérez la base de clients</p>
-                    </div>
-                    <a href="#" class="card-link">Accéder</a>
-                </div>
+        <div class="welcome-message">
+            <div class="message-card">
+                <div class="message-icon">✨</div>
+                <h2>Bienvenue dans SPORTIF</h2>
+                <p>Vous êtes connecté en tant que <strong>{{ app.user.firstName }} {{ app.user.lastName }}</strong></p>
+                <p class="text-muted">Votre profil: <span class="role-badge">{{ app.user.roles[0]|replace({'ROLE_': ''}) }}</span></p>
+                <p class="text-info">Utilisez la barre de navigation pour accéder aux fonctionnalités disponibles selon vos droits.</p>
             </div>
-        {% else %}
-            <div class="welcome-message">
-                <div class="message-card">
-                    <div class="message-icon">✨</div>
-                    <h2>Bienvenue dans SPORTIF</h2>
-                    <p>Vous êtes connecté en tant que <strong>{{ app.user.firstName }} {{ app.user.lastName }}</strong></p>
-                    <p class="text-muted">Votre profil: <span class="role-badge">{{ app.user.roles[0]|replace({'ROLE_': ''}) }}</span></p>
-                </div>
-            </div>
-        {% endif %}
+        </div>
     </div>
 </div>
 

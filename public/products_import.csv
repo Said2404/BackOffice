@@ -6,8 +6,8 @@ name;description;price;type;stock;weight;dimensions;licenseKey;maxDownloads
 "Tapis de Yoga Premium";"Tapis écologique, 6mm d'épaisseur, anti-glisse, transportable";67.00;physical;20;1500;180x65x0.5;;
 "Haltères Ajustables 20kg";"Ensemble d'haltères ajustables de 5 à 20kg chacune, chrome";189.00;physical;10;20000;35x20x20;;
 "Ballon de Basketball";"Ballon de basket taille 7, caoutchouc haute qualité, pour intérieur/extérieur";42.00;physical;25;600;24x24x24;;
-"E-Book: Nutrition pour Sportifs";"Guide complet de nutrition sportive, 150 pages, conseils d'experts";29.00;digital;;;EBOOK-NUTRITION-001;1
-"Programme d'Entraînement 12 Semaines";"Programme fitness personnalisé 12 semaines avec vidéos HD et suivi";47.00;digital;;;PROG-2024-TRAIN;-1
-"Vidéos d'Exercices Fitness (5h)";"Collection complète 5 heures, cardio/musculation/étirement, tous niveaux";59.00;digital;;;VIDEO-FITNESS-BUNDLE;3
-"App Mobile Suivi Performance";"Application mobile pour tracker performances, statistiques temps réel";79.00;digital;;;APP-PERF-TRACKER;-1
-"Cours en Ligne: Yoga Avancé";"Cours complet yoga avancé, 30 heures de contenu vidéo HD, certification";127.00;digital;;;COURSE-YOGA-ADV;1
+"E-Book: Nutrition pour Sportifs";"Guide complet de nutrition sportive, 150 pages, conseils d'experts";29.00;digital;;;;"EBOOK-NUTRITION-001";1
+"Programme d'Entraînement 12 Semaines";"Programme fitness personnalisé 12 semaines avec vidéos HD et suivi";47.00;digital;;;;"PROG-2024-TRAIN";-1
+"Vidéos d'Exercices Fitness (5h)";"Collection complète 5 heures, cardio/musculation/étirement, tous niveaux";59.00;digital;;;;"VIDEO-FITNESS-BUNDLE";3
+"App Mobile Suivi Performance";"Application mobile pour tracker performances, statistiques temps réel";79.00;digital;;;;"APP-PERF-TRACKER";-1
+"Cours en Ligne: Yoga Avancé";"Cours complet yoga avancé, 30 heures de contenu vidéo HD, certification";127.00;digital;;;;"COURSE-YOGA-ADV";1

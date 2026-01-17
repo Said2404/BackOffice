@@ -47,9 +47,9 @@ class ClientVoter extends Voter
             return in_array('ROLE_ADMIN', $roles) || in_array('ROLE_MANAGER', $roles);
         }
 
-        // Seuls les administrateurs peuvent supprimer des clients
+        // Les administrateurs et gestionnaires peuvent supprimer des clients
         if ($attribute === self::DELETE) {
-            return in_array('ROLE_ADMIN', $roles);
+            return in_array('ROLE_ADMIN', $roles) || in_array('ROLE_MANAGER', $roles);
         }
 
         return false;

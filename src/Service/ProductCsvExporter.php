@@ -20,17 +20,17 @@ class ProductCsvExporter
 
             fputs($handle, "\xEF\xBB\xBF");
 
-            // En-têtes des colonnes (point-virgule pour Excel France)
+            // En-têtes des colonnes (point-virgule pour Excel France, en anglais pour cohérence avec import)
             fputcsv($handle, [
-                'Nom',
-                'Description',
-                'Prix',
-                'Type',
-                'Poids (g)',
-                'Dimensions',
-                'Stock',
-                'Clé Licence',
-                'Téléchargements Max'
+                'name',
+                'description',
+                'price',
+                'type',
+                'stock',
+                'weight',
+                'dimensions',
+                'licenseKey',
+                'maxDownloads'
             ], ';');
 
             // Ajout des données produits
@@ -39,10 +39,10 @@ class ProductCsvExporter
                     $product->getName(),
                     $product->getDescription(),
                     $product->getPrice(),
-                    $product->getType()?->label() ?? '',
+                    $product->getType()?->value ?? '',
+                    $product->getStock() ?? '',
                     $product->getWeight() ?? '',
                     $product->getDimensions() ?? '',
-                    $product->getStock() ?? '',
                     $product->getLicenseKey() ?? '',
                     $product->getMaxDownloads() ?? ''
                 ], ';');

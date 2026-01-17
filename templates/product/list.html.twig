@@ -106,13 +106,13 @@
 
                         <div class="product-actions">
                             <a href="{{ path('product_show', {id: product.id}) }}" class="btn-action view">
-                                👁️ Voir
+                                Voir
                             </a>
                             {% if is_granted('delete', product) %}
                                 <form method="POST" action="{{ path('product_delete', {id: product.id}) }}" class="delete-form" onsubmit="return confirm('Confirmer la suppression ?');">
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
                                     <button type="submit" class="btn-action delete">
-                                        🗑️ Supprimer
+                                        Supprimer
                                     </button>
                                 </form>
                             {% endif %}

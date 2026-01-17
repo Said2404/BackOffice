@@ -96,14 +96,14 @@
                                 <td class="actions-cell">
                                     {% if is_granted('edit', client) %}
                                         <a href="{{ path('client_edit', {'id': client.id}) }}" class="btn-action edit">
-                                            ✏️ Modifier
+                                            Modifier
                                         </a>
                                     {% endif %}
                                     {% if is_granted('delete', client) %}
                                         <form method="POST" action="{{ path('client_delete', {'id': client.id}) }}" class="delete-form" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce client ?');">
                                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ client.id) }}">
                                             <button type="submit" class="btn-action delete">
-                                                🗑️ Supprimer
+                                                Supprimer
                                             </button>
                                         </form>
                                     {% endif %}

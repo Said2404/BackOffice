@@ -110,6 +110,12 @@ class UserController extends AbstractController
     {
         $this->denyAccessUnlessGranted('delete', $user);
 
+        // Protection: empêcher un user de se supprimer lui-même
+        if ($user->getId() === $this->getUser()->getId()) {
+            $this->addFlash('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+            return $this->redirectToRoute('user_list');
+        }
+
         if ($this->isCsrfTokenValid('delete' . $user->getId(), $request->request->get('_token'))) {
             $em->remove($user);
             $em->flush();

@@ -201,6 +201,28 @@
                         <p class="field-value">{{ product.stock }} unités</p>
                     </div>
                 </div>
+                {% if product.dimensions %}
+                <div class="row" style="margin-top: 15px;">
+                    <div class="col-md-12">
+                        <p class="field-label">Dimensions</p>
+                        <p class="field-value">{{ product.dimensions }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% elseif product.type.value == 'digital' %}
+            <div class="divider-orange">
+                <h3 class="section-title">Informations Numériques</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="field-label">Clé de Licence</p>
+                        <p class="field-value">{{ product.licenseKey ?? '—' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Téléchargements</p>
+                        <p class="field-value">{% if product.maxDownloads == -1 %}Illimité{% else %}{{ product.maxDownloads }} max{% endif %}</p>
+                    </div>
+                </div>
             </div>
             {% endif %}
 

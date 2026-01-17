@@ -13,12 +13,7 @@ class HomeController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function index(): Response
     {
-        // Redirige les admins vers la gestion des utilisateurs
-        if (in_array('ROLE_ADMIN', $this->getUser()->getRoles())) {
-            return $this->redirectToRoute('user_list');
-        }
-
-        // Autres users voient un dashboard simple
+        // Tous les utilisateurs voient la page d'accueil personnalisée
         return $this->render('home/index.html.twig', [
             'user' => $this->getUser(),
         ]);

@@ -13,7 +13,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
-    name: 'app:product:import-csv',
+    name: 'app:import-products-csv',
     description: 'Import products from a CSV file',
 )]
 class ProductImportCsvCommand extends Command
@@ -43,18 +43,25 @@ class ProductImportCsvCommand extends Command
             return Command::FAILURE;
         }
 
-        // Open and read CSV
-        $file = fopen($filePath, 'r');
-        if (!$file) {
-            $io->error('Unable to open file');
+        // Read file content
+        $content = file_get_contents($filePath);
+        if (!$content) {
+            $io->error('Unable to read file');
             return Command::FAILURE;
         }
 
-        $header = fgetcsv($file, 0, ';');
+        // Split by lines
+        $lines = array_filter(explode("\n", $content), fn($line) => !empty(trim($line)));
+        if (count($lines) < 2) {
+            $io->error('CSV file must contain header and at least one data row');
+            return Command::FAILURE;
+        }
+
+        // Parse header
+        $header = str_getcsv(trim(array_shift($lines)), ';');
         $expectedHeader = ['name', 'description', 'price', 'type', 'stock', 'weight', 'dimensions', 'licenseKey', 'maxDownloads'];
-        if (!$header || $header !== $expectedHeader) {
-            $io->error('Invalid CSV format. Expected columns: name,description,price,type,stock,weight,dimensions,licenseKey,maxDownloads');
-            fclose($file);
+        if ($header !== $expectedHeader) {
+            $io->error('Invalid CSV format. Expected columns: ' . implode(', ', $expectedHeader));
             return Command::FAILURE;
         }
 
@@ -63,14 +70,35 @@ class ProductImportCsvCommand extends Command
         $progressBar = $io->createProgressBar();
         $progressBar->start();
 
-        while (($row = fgetcsv($file, 0, ';')) !== false) {
+        foreach ($lines as $lineNum => $line) {
             try {
+                // Use str_getcsv for proper quoted field handling
+                $row = str_getcsv($line, ';');
+                
+                // Ensure exactly 9 columns
+                while (count($row) < 9) {
+                    $row[] = '';
+                }
+                // Trim excess columns if more than 9
+                if (count($row) > 9) {
+                    $row = array_slice($row, 0, 9);
+                }
+                
                 // Skip empty rows
                 if (count($row) < 3 || empty($row[0])) {
                     continue;
                 }
 
-                [$name, $description, $price, $type, $stock, $weight, $dimensions, $licenseKey, $maxDownloads] = $row + array_fill(0, 9, null);
+                // Map columns explicitly by index
+                $name = isset($row[0]) ? trim($row[0]) : null;
+                $description = isset($row[1]) ? trim($row[1]) : null;
+                $price = isset($row[2]) ? trim($row[2]) : null;
+                $type = isset($row[3]) ? trim($row[3]) : null;
+                $stock = isset($row[4]) ? trim($row[4]) : null;
+                $weight = isset($row[5]) ? trim($row[5]) : null;
+                $dimensions = isset($row[6]) ? trim($row[6]) : null;
+                $licenseKey = isset($row[7]) ? trim($row[7]) : null;
+                $maxDownloads = isset($row[8]) ? trim($row[8]) : null;
 
                 $product = new Product();
                 $product->setName(trim($name));
@@ -83,7 +111,7 @@ class ProductImportCsvCommand extends Command
                     if (!empty($stock)) $product->setStock((int) $stock);
                     if (!empty($weight)) $product->setWeight((float) $weight);
                     if (!empty($dimensions)) $product->setDimensions(trim($dimensions));
-                } else {
+                } else if ($product->getType() === ProductType::DIGITAL) {
                     if (!empty($licenseKey)) $product->setLicenseKey(trim($licenseKey));
                     if (!empty($maxDownloads)) $product->setMaxDownloads((int) $maxDownloads);
                 }
@@ -102,14 +130,12 @@ class ProductImportCsvCommand extends Command
                 $progressBar->advance();
             } catch (\Exception $e) {
                 $errors++;
-                $io->writeln(sprintf('Error importing row: %s', implode(',', $row)));
+                $io->writeln(sprintf('Error importing row: %s', implode(',', $row ?? [])));
             }
         }
 
         $this->em->flush();
         $progressBar->finish();
-
-        fclose($file);
 
         $io->success(sprintf('Imported %d products with %d errors', $count, $errors));
         return Command::SUCCESS;
