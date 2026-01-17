@@ -1,8 +1,13 @@
 name;description;price;type;stock;weight;dimensions;licenseKey;maxDownloads
-"Ballon de Football Pro";"Ballon de football professionnel taille 5 - Coupe du monde";49.99;physical;150;0.43;22x22x22;;
-"Raquette de Tennis Graphite";"Raquette de tennis graphite légère - Pour joueurs intermédiaires";75.50;physical;87;0.35;68x27x10;;
-"Gants de Boxe Everlast";"Paire de gants de boxe Everlast 12oz - Parfait pour entraînement";89.99;physical;42;0.6;30x15x15;;
-"Tapis de Yoga Premium";"Tapis de yoga antidérapant premium - Épaisseur 6mm";39.95;physical;200;0.65;183x61x0.6;;
-"Application Fitness Pro";"Logiciel d'entraînement personnel avec coaching IA";29.99;digital;;;;"FITNESS-PRO-2024-SUITE";0
-"Logiciel d'Analyse Video Sport";"Analyseur vidéo haute performance pour coaches sportifs";149.99;digital;;;;"SPORT-VIDEO-ANALYZER-PRO";1
-"Chaussures de Running Gel";"Chaussures de running gel amorti - Pour marathon";125.00;physical;120;0.32;30x12x12;;
+"Ballon de Football Pro";"Ballon officiel de compétition, cuir véritable, 5 panneaux thermocollés";35.00;physical;50;450;22x22x22;;
+"Chaussures de Running Air Max";"Chaussures de running haute performance avec amorti Air Zoom, légères et durables";89.00;physical;30;350;30x15x12;;
+"Maillot Foot Jersey";"Maillot de foot respirant, polyester haute qualité, séchage rapide";45.00;physical;100;200;35x25x5;;
+"Raquette de Tennis Professionnel";"Raquette graphite pro, manche anti-vibration, équilibrée pour puissance";125.00;physical;15;350;70x30x5;;
+"Tapis de Yoga Premium";"Tapis écologique, 6mm d'épaisseur, anti-glisse, transportable";67.00;physical;20;1500;180x65x0.5;;
+"Haltères Ajustables 20kg";"Ensemble d'haltères ajustables de 5 à 20kg chacune, chrome";189.00;physical;10;20000;35x20x20;;
+"Ballon de Basketball";"Ballon de basket taille 7, caoutchouc haute qualité, pour intérieur/extérieur";42.00;physical;25;600;24x24x24;;
+"E-Book: Nutrition pour Sportifs";"Guide complet de nutrition sportive, 150 pages, conseils d'experts";29.00;digital;;;EBOOK-NUTRITION-001;1
+"Programme d'Entraînement 12 Semaines";"Programme fitness personnalisé 12 semaines avec vidéos HD et suivi";47.00;digital;;;PROG-2024-TRAIN;-1
+"Vidéos d'Exercices Fitness (5h)";"Collection complète 5 heures, cardio/musculation/étirement, tous niveaux";59.00;digital;;;VIDEO-FITNESS-BUNDLE;3
+"App Mobile Suivi Performance";"Application mobile pour tracker performances, statistiques temps réel";79.00;digital;;;APP-PERF-TRACKER;-1
+"Cours en Ligne: Yoga Avancé";"Cours complet yoga avancé, 30 heures de contenu vidéo HD, certification";127.00;digital;;;COURSE-YOGA-ADV;1
