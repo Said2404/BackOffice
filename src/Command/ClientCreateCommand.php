@@ -3,9 +3,11 @@
 namespace App\Command;
 
 use App\Entity\Client;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\Question;
@@ -26,6 +28,7 @@ class ClientCreateCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        /** @var QuestionHelper $helper */
         $helper = $this->getHelper('question');
 
         $output->writeln('<info>📝 Création d\'un nouveau client</info>');
@@ -79,10 +82,14 @@ class ClientCreateCommand extends Command
 
         // Persister
         $this->em->persist($client);
-        $this->em->flush();
-
-        $output->writeln('<info>✓ Client créé avec succès (ID: ' . $client->getId() . ')</info>');
-
-        return Command::SUCCESS;
+        
+        try {
+            $this->em->flush();
+            $output->writeln('<info>✓ Client créé avec succès (ID: ' . $client->getId() . ')</info>');
+            return Command::SUCCESS;
+        } catch (UniqueConstraintViolationException $e) {
+            $output->writeln('<error>❌ Erreur: Cet email existe déjà!</error>');
+            return Command::FAILURE;
+        }
     }
 }

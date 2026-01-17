@@ -18,7 +18,6 @@ class ProductCsvExporter
         $response = new StreamedResponse(function () use ($products) {
             $handle = fopen('php://output', 'w+');
 
-            // Ajoute le BOM UTF-8 pour qu'Excel affiche correctement les accents
             fputs($handle, "\xEF\xBB\xBF");
 
             // En-têtes des colonnes (point-virgule pour Excel France)
@@ -31,8 +30,7 @@ class ProductCsvExporter
                 'Dimensions',
                 'Stock',
                 'Clé Licence',
-                'Téléchargements Max',
-                'Date Création'
+                'Téléchargements Max'
             ], ';');
 
             // Ajout des données produits
@@ -46,15 +44,13 @@ class ProductCsvExporter
                     $product->getDimensions() ?? '',
                     $product->getStock() ?? '',
                     $product->getLicenseKey() ?? '',
-                    $product->getMaxDownloads() ?? '',
-                    $product->getCreatedAt()?->format('d/m/Y H:i') ?? ''
+                    $product->getMaxDownloads() ?? ''
                 ], ';');
             }
 
             fclose($handle);
         });
 
-        // Configure le téléchargement du fichier
         $response->headers->set('Content-Type', 'text/csv; charset=utf-8');
         $response->headers->set('Content-Disposition', 'attachment; filename="produits.csv"');
 

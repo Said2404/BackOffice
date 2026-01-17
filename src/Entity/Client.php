@@ -17,16 +17,16 @@ class Client
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le prénom est obligatoire.')]
     #[Assert\Regex(
-        pattern: '/^[a-zA-ZÀ-ÿ\s\-\.\']+$/',
-        message: 'Le prénom ne doit contenir que des lettres, espaces, tirets, points et apostrophes.'
+        pattern: '/^[a-zA-ZÀ-ÿ]+$/',
+        message: 'Le prénom ne doit contenir que des lettres.'
     )]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
     #[Assert\Regex(
-        pattern: '/^[a-zA-ZÀ-ÿ\s\-\.\']+$/',
-        message: 'Le nom ne doit contenir que des lettres, espaces, tirets, points et apostrophes.'
+        pattern: '/^[a-zA-ZÀ-ÿ]+$/',
+        message: 'Le nom ne doit contenir que des lettres.'
     )]
     private ?string $lastname = null;
 

@@ -6,6 +6,7 @@ use App\Entity\Client;
 use App\Form\ClientType;
 use App\Repository\ClientRepository;
 use App\Security\Voter\ClientVoter;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -40,10 +41,14 @@ class ClientController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $client->setCreatedAt(new \DateTimeImmutable());
             $em->persist($client);
-            $em->flush();
-
-            $this->addFlash('success', 'Client créé avec succès!');
-            return $this->redirectToRoute('client_list');
+            
+            try {
+                $em->flush();
+                $this->addFlash('success', 'Client créé avec succès!');
+                return $this->redirectToRoute('client_list');
+            } catch (UniqueConstraintViolationException $e) {
+                $this->addFlash('error', 'Cet email existe déjà. Veuillez en utiliser un autre.');
+            }
         }
 
         return $this->render('client/form.html.twig', [
@@ -62,10 +67,13 @@ class ClientController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $em->flush();
-
-            $this->addFlash('success', 'Client modifié avec succès!');
-            return $this->redirectToRoute('client_list');
+            try {
+                $em->flush();
+                $this->addFlash('success', 'Client modifié avec succès!');
+                return $this->redirectToRoute('client_list');
+            } catch (UniqueConstraintViolationException $e) {
+                $this->addFlash('error', 'Cet email existe déjà. Veuillez en utiliser un autre.');
+            }
         }
 
         return $this->render('client/form.html.twig', [
