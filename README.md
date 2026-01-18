@@ -2,6 +2,15 @@
 
 Système de gestion d'administration pour une plateforme de produits sportifs avec authentification, gestion d'utilisateurs multi-rôles, gestion multi-étapes des produits et gestion des clients.
 
+```
+## 🎥 Démonstration vidéo
+
+La démonstration complète du projet est disponible dans la section Releases :
+
+👉 ▶️ https://github.com/Said2404/Symfony_BACKOFFICE_SPORTIF/releases/tag/v1.0.0
+
+```
+
 ## � Installation du projet
 
 ### 1. Cloner et installer les dépendances
