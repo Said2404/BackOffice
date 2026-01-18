@@ -7,8 +7,8 @@ Système de gestion d'administration pour une plateforme de produits sportifs av
 ### 1. Cloner et installer les dépendances
 
 ```bash
-git clone <https://github.com/Said2404/Symfony_BACKOFFICE_SPORTIF>
-cd symfony_backoffice_sportif
+git clone https://github.com/Said2404/Symfony_BACKOFFICE_SPORTIF
+cd Symfony_backoffice_sportif
 composer install
 ```
 
