@@ -39,15 +39,37 @@ php bin/console doctrine:fixtures:load
 php bin/console app:import-products-csv public/products_import.csv
 ```
 
+**Note :** Le fichier CSV (`products_import.csv`) est situé dans le répertoire `public/` du projet.
+
 Cela importe 12 produits de test (7 physiques + 5 numériques).
 
 ### 5. Lancer le serveur
 
+#### Option 1 : Avec Symfony CLI (recommandé)
+
 ```bash
-symfony serve
+symfony serve -d
+```
+
+#### Option 2 : Avec PHP built-in server
+
+```bash
+php -S 127.0.0.1:8000 -t public
 ```
 
 Accéder à **http://localhost:8000**
+
+### 6. Arrêter le serveur
+
+#### Si vous avez utilisé Symfony CLI
+
+```bash
+symfony server:stop
+```
+
+#### Si vous avez utilisé PHP built-in server
+
+Fermer simplement le terminal ou appuyer sur `Ctrl+C`
 
 ### Identifiants de connexion (fixtures)
 
