@@ -17,7 +17,7 @@
                 <div class="message-icon">✨</div>
                 <h2>Bienvenue dans SPORTIF</h2>
                 <p>Vous êtes connecté en tant que <strong>{{ app.user.firstName }} {{ app.user.lastName }}</strong></p>
-                <p class="text-muted">Votre profil: <span class="role-badge">{{ app.user.roles[0]|replace({'ROLE_': ''}) }}</span></p>
+                <p class="text-muted">Votre profil: <span class="role-badge">{{ app.user.roles is not empty ? (app.user.roles|first)|replace({'ROLE_': ''}) : 'N/A' }}</span></p>
                 <p class="text-info">Utilisez la barre de navigation pour accéder aux fonctionnalités disponibles selon vos droits.</p>
             </div>
         </div>
@@ -252,4 +252,3 @@
     }
 </style>
 {% endblock %}
-
