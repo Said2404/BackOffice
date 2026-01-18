@@ -61,8 +61,7 @@ class UserController extends AbstractController
     public function edit(
         User $user,
         Request $request,
-        EntityManagerInterface $em,
-        UserPasswordHasherInterface $passwordHasher
+        EntityManagerInterface $em
     ): Response {
         $this->denyAccessUnlessGranted('edit', $user);
 
@@ -82,13 +81,6 @@ class UserController extends AbstractController
                     $this->addFlash('danger', 'Vous ne pouvez pas retirer votre propre rôle administrateur.');
                     return $this->redirectToRoute('user_list');
                 }
-            }
-
-            // Si un nouveau mot de passe est fourni, le hasher
-            if ($form->get('plainPassword')->getData()) {
-                $user->setPassword(
-                    $passwordHasher->hashPassword($user, $form->get('plainPassword')->getData())
-                );
             }
 
             $em->flush();

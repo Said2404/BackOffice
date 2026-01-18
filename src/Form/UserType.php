@@ -11,7 +11,6 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
-use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
 class UserType extends AbstractType
@@ -64,26 +63,20 @@ class UserType extends AbstractType
                 ],
             ]);
 
-        $passwordConstraints = [
-            new Length(['min' => 6, 'minMessage' => 'Votre mot de passe doit faire au moins {{ limit }} caractères.']),
-        ];
-
-        // En création, le mot de passe est obligatoire
+        // Mot de passe uniquement en création, jamais en édition
         if (!$options['is_edit']) {
-            $passwordConstraints[] = new NotBlank(['message' => 'Mot de passe requis']);
+            $builder->add('plainPassword', PasswordType::class, [
+                'label' => 'Mot de passe',
+                'mapped' => false,
+                'constraints' => [
+                    new NotBlank(['message' => 'Mot de passe requis']),
+                ],
+                'attr' => [
+                    'class' => 'form-control',
+                    'placeholder' => '••••••••',
+                ],
+            ]);
         }
-
-        $builder->add('plainPassword', PasswordType::class, [
-            'label' => 'Mot de passe',
-            'mapped' => false,
-            // Le mot de passe n\'est pas requis en édition
-            'required' => !$options['is_edit'],
-            'constraints' => $passwordConstraints,
-            'attr' => [
-                'class' => 'form-control',
-                'placeholder' => $options['is_edit'] ? 'Laisser vide pour ne pas changer' : '••••••••',
-            ],
-        ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
